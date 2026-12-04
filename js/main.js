@@ -4,12 +4,11 @@ let defaultStudents = [
   { name: "عمرو احمد يوسف", sub1: 48, sub2: 48, sub3: 48, total: 150, avg: "50.0", rafa: "2.0", result: "ناجح برأفة", attendance: 80 }
 ];
 
-let students = JSON.parse(localStorage.getItem("students")) || defaultStudents;
+ let students = JSON.parse(localStorage.getItem("students") || "[]");
 if (!students[0] || students[0].sub1 === undefined) {
   students = defaultStudents;
   localStorage.setItem("students", JSON.stringify(students));
 }
-
 function saveStudents() {
   localStorage.setItem("students", JSON.stringify(students));
 }
