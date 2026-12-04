@@ -68,6 +68,39 @@ function deleteStudent(i) {
   students.splice(i, 1);
   saveStudents();
   showStudents();
-}
+  function activateRafa() {
+  let needy = students.filter((s) => {
+    let avg = (s.sub1 + s.sub2 + s.sub3) / 3;
+    return avg >= 40 && avg < 50;
+  });
 
-showStudents();
+  needy.forEach((s) => {
+    s.rafa = 5;
+    s.result = "ناجح برأفة";
+  });
+
+  students.forEach((s) => {
+    let avg = (s.sub1 + s.sub2 + s.sub3) / 3;
+    if (!(avg >= 40 && avg < 50)) {
+      s.rafa = 0;
+      s.result = avg >= 50 ? "راسب" : "ناجح";
+    }
+  });
+
+  let total = 0;
+  needy.forEach((s) => {
+    let avg = (s.sub1 + s.sub2 + s.sub3) / 3;
+    total += avg + 5;
+  });
+
+  let generalAvg = needy.length > 0 ? total / needy.length : 0;
+
+  showStudents();
+
+  document.getElementById("reportBox").innerHTML = `
+    <p>عدد المتعثرين: ${needy.length}</p>
+    <p>اسمائهم: ${needy.length > 0 ? needy.map((s) => s.name).join(" - ") : "مفيش"}</p>
+    <p>المتوسط بعد الرأفة: ${generalAvg.toFixed(1)}</p>
+  `;
+}
+  
