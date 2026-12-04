@@ -28,7 +28,6 @@ function showStudents() {
       <td>${s.rafa}</td>
       <td>${s.result}</td>
       <td>${s.attendance}</td>
-      <td><button onclick="deleteStudent(${i})">حذف</button></td>
     </tr>`;
   });
 }
