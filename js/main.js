@@ -15,7 +15,7 @@ function saveStudents() {
 }
 
 function showStudents() {
-  let tbody = document.querySelector("tbody");
+  let tbody = document.getElementById("tableBody");
   tbody.innerHTML = "";
   students.forEach((s, i) => {
     tbody.innerHTML += `<tr>
